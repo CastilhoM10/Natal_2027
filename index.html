@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rota pós-ceia</title>
-<meta name="claude:search" content="Página de brincadeira em forma de GPS de Natal: responde pra onde vai quem não namora depois da ceia. A pessoa escolhe um destino no mapa ilustrado, o app recalcula a rota e termina numa reserva para o Natal de 2027 com contagem regressiva. Visual vinho, rosa e amarelo-limão, em português.">
+<meta name="claude:search" content="Página de brincadeira em forma de GPS de Natal: responde pra onde vai quem não namora depois da ceia. A pessoa escolhe um destino no mapa ilustrado, o app recalcula a rota e termina numa reserva para o Natal de 2027 com contagem regressiva e uma animação de Natal. Visual vinho, rosa e amarelo-limão, em português.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--vinho:#4a0a24;--rua:#7c1c42;--rosa:#d9134f;--lima:#e9ff4f;--papel:#fff;--ink:#1d0b13;--soft:#6b4a57;--line:#f0d6df}
+:root,:root[data-theme]{color-scheme:only light;--vinho:#4a0a24;--rua:#7c1c42;--rosa:#d9134f;--lima:#e9ff4f;--papel:#fff;--ink:#1d0b13;--soft:#6b4a57;--line:#f0d6df}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--vinho)}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--vinho);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,8.6vw,46px)}h2{font-size:32px}
+h1{font-size:clamp(32px,8.6vw,46px)}h2{font-size:clamp(26px,7.6vw,32px)}
 p{margin:8px 0 0}
 button,.zap{font:700 17px "DM Sans",sans-serif;border:0;cursor:pointer;min-height:52px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(270px,1fr) auto}
-@media(max-width:859px){.app:has(#t0:not([hidden])){grid-template-rows:minmax(270px,46vh) 1fr}}
-@media(min-width:860px){.app{grid-template:minmax(0,1fr)/minmax(0,1fr) 460px}}
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(220px,1fr) auto}
+.app:has(#t2:not([hidden])){grid-template-rows:minmax(190px,1fr) auto}
+@media(min-width:860px),(min-width:600px) and (orientation:landscape){.app,.app:has(#t2:not([hidden])){grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,min(460px,56vw))}.mapa{position:sticky!important;top:0;height:100vh;height:100dvh}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -27,19 +28,18 @@ button,.zap{font:700 17px "DM Sans",sans-serif;border:0;cursor:pointer;min-heigh
 <main class="app">
 
 <style>
-.mapa{position:relative;overflow:hidden}
-.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa{position:relative;overflow:hidden;background:#4a0a24}
+.mapa svg{position:absolute;left:0;top:62px;width:100%;height:calc(100% - 84px);overflow:visible}
 .mapa text{font:700 14px "DM Sans",sans-serif;fill:#fff;text-anchor:middle}
 .luz{animation:pisca 1.6s infinite alternate}.luz:nth-child(even){animation-delay:.8s}
 @keyframes pisca{to{opacity:.25}}
 .pin{opacity:.55;transition:opacity .3s}.pin.on{opacity:1}
-.aviso{position:absolute;left:14px;right:14px;top:14px;max-width:420px;margin:auto;background:var(--lima);color:var(--ink);border-radius:14px;padding:11px 16px;font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.aviso{font-size:clamp(14px,3.9vw,16px);position:absolute;left:14px;right:14px;top:14px;max-width:420px;margin:auto;background:var(--lima);color:var(--ink);border-radius:14px;padding:11px 16px;font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.2)}
 </style>
 <div class="mapa">
-<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa noturno com a casa da ceia e os destinos possíveis">
-  <rect width="600" height="420" fill="#4a0a24"/>
-  <g stroke="#7c1c42" stroke-width="22" fill="none" stroke-linecap="round">
-    <path d="M-20 350H620M-20 235H620M-20 135H620M185 -20V440M305 -20V440M425 -20V440M65 -20V440M545 -20V440"/>
+<svg viewBox="125 84 372 312" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa noturno com a casa da ceia e os destinos possíveis">
+    <g stroke="#7c1c42" stroke-width="22" fill="none" stroke-linecap="round">
+    <path d="M-900 -165H1500M-900 -65H1500M-900 35H1500M-900 135H1500M-900 235H1500M-900 350H1500M-900 465H1500M-900 565H1500M-655 -600V1000M-535 -600V1000M-415 -600V1000M-295 -600V1000M-175 -600V1000M-55 -600V1000M65 -600V1000M185 -600V1000M305 -600V1000M425 -600V1000M545 -600V1000M665 -600V1000M785 -600V1000M905 -600V1000M1025 -600V1000M1145 -600V1000M1265 -600V1000"/>
   </g>
   <g id="casas"></g>
   <g id="neve" fill="#fff"></g>
@@ -60,18 +60,19 @@ button,.zap{font:700 17px "DM Sans",sans-serif;border:0;cursor:pointer;min-heigh
 </div>
 
 <style>
-.folha{background:var(--papel);border-radius:26px 26px 0 0;padding:24px max(20px,5vw) 26px;display:grid;align-content:center}
+.folha{background:var(--papel);border-radius:26px 26px 0 0;padding:24px max(18px,5vw) 24px;display:grid;align-content:center;position:relative;z-index:1;margin-top:-22px}
 .folha>section{width:100%;max-width:520px;margin:auto;animation:sobe .4s}
 @keyframes sobe{from{transform:translateY(18px);opacity:0}}
 .cta{width:100%;background:var(--rosa);color:#fff;border-radius:16px;margin-top:18px;transition:transform .15s}
 .cta:active{transform:scale(.97)}
 .sub{color:var(--soft)}
 .ops{display:grid;gap:8px;margin-top:14px}
-.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:#fff3f7;color:var(--ink);border-radius:14px;padding:11px 15px;border:2px solid transparent}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:#fff3f7;color:var(--ink);border-radius:14px;padding:10px 14px;border:2px solid transparent}
 .op small{font-weight:400;font-size:14px;color:var(--soft);grid-column:1/-1}
 .op[aria-pressed=true]{border-color:var(--rosa);background:#ffe3ec}
+#ir{position:sticky;bottom:12px;box-shadow:0 0 0 12px #fff}
 .op span{white-space:nowrap;color:var(--rosa)}
-@media(min-width:860px){.folha{border-radius:0;padding:32px}}
+@media(min-width:860px),(min-width:600px) and (orientation:landscape){.folha{margin:0;border-radius:0;padding:24px}}
 </style>
 <div class="folha">
 <section id="t0">
@@ -87,11 +88,13 @@ button,.zap{font:700 17px "DM Sans",sans-serif;border:0;cursor:pointer;min-heigh
 </section>
 
 <style>
-.dias{display:flex;align-items:center;gap:14px;background:var(--rosa);color:#fff;border-radius:16px;padding:12px 18px;margin-top:14px}
-.dias b{flex:none;font:400 52px/1 Anton,Impact,sans-serif;color:var(--lima)}
+.dias{display:flex;align-items:center;gap:14px;background:var(--rosa);color:#fff;border-radius:16px;padding:10px 16px;margin-top:12px}
+.dias span{line-height:1.3}.dias b{flex:none;font:400 46px/1 Anton,Impact,sans-serif;color:var(--lima)}
 .plano{list-style:none;margin:14px 0 0;padding:0}
-.plano li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:7px 0;border-bottom:1px dashed var(--line)}
-.plano b{color:var(--rosa)}
+.plano li{display:grid;grid-template-columns:58px minmax(0,1fr);padding:7px 0;line-height:1.35;border-bottom:1px dashed var(--line)}
+.plano li:last-child{border:0}.plano b{color:var(--rosa)}
+.barra{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;background:#fff;padding:12px 0;margin-bottom:-14px}
+.barra>*{margin:0!important;font-size:clamp(14px,4.2vw,17px)!important;padding:0 6px}
 .zap{display:grid;place-items:center;text-decoration:none;text-align:center}
 </style>
 <section id="t2" hidden>
@@ -105,10 +108,105 @@ button,.zap{font:700 17px "DM Sans",sans-serif;border:0;cursor:pointer;min-heigh
     <li><b>03h00</b><span>Te deixo em casa. Ou o GPS recalcula, você que manda</span></li>
     <li><b>31/12</b><span>Virada do ano viajando. Você escolhe o lugar, eu já tô de mala pronta</span></li>
   </ol>
-  <a class="cta zap" href="https://wa.me/5519991919920?text=Reserva%20confirmada%3A%20Natal%20de%202027%20com%20os%20Castilhos%20e%20virada%20viajando.%20Eu%20levo%20o%20doce.%20N%C3%A3o%20atrasa%20%F0%9F%8E%84" target="_blank" rel="noopener">Confirmar reserva no WhatsApp</a>
+  <div class="barra"><button class="ver" id="ver">Ver o Natal</button>
+  <a class="cta zap" href="https://wa.me/5519991919920?text=Reserva%20confirmada%3A%20Natal%20de%202027%20com%20os%20Castilhos%20e%20virada%20viajando.%20Eu%20levo%20o%20doce.%20N%C3%A3o%20atrasa%20%F0%9F%8E%84" target="_blank" rel="noopener">Confirmar no Whats</a></div>
 </section>
 </div>
 </main>
+
+<style>
+.ver{width:100%;background:#ffe3ec;color:#a80c3b;border-radius:16px;margin-top:18px}
+.ver+.zap{margin-top:10px}
+#natal{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;height:100dvh;color:var(--ink);background:#4a0a24;overflow:hidden}
+#natal>svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 170px);overflow:visible}
+#natal svg *{transform-box:view-box}
+.leg{position:absolute;left:0;right:0;bottom:0;height:170px;padding:12px 20px 20px;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center}
+.leg p{color:#4a0a24;font:400 clamp(25px,6.6vw,36px)/1.1 Anton,Impact,sans-serif;margin:0;max-width:20em;text-wrap:balance;animation:sobe .5s}
+.leg div{display:flex;gap:10px}.leg button,#sair{border-radius:14px;padding:0 20px;min-height:48px;background:var(--rosa);color:#fff}
+#sair{position:absolute;right:14px;top:14px;background:#fff;color:var(--ink);min-height:44px;font-size:15px}
+.anda{transform:translateX(-330px);transition:transform 3.4s cubic-bezier(.2,.7,.3,1)}
+.c1 .anda,.c2 .anda,.c3 .anda,.c4 .anda,.c5 .anda{transform:none}
+.quica{animation:quica .45s infinite alternate ease-in-out}
+@keyframes quica{to{transform:translateY(-4px)}}
+.c2 .carrao,.c3 .carrao,.c4 .carrao,.c5 .carrao{animation:none}
+.passageiros{transition:opacity .3s}
+.c3 .passageiros,.c4 .passageiros,.c5 .passageiros{opacity:0}
+.jan{fill:#7c1c42;transition:fill .5s}
+.c2 .jan,.c3 .jan,.c4 .jan,.c5 .jan{fill:#e9ff4f}
+.fam{transform:translateY(52px);transition:transform .7s cubic-bezier(.3,1.6,.6,1)}.f2{transition-delay:.35s}
+.c2 .fam,.c3 .fam,.c4 .fam,.c5 .fam{transform:none}
+.casal{opacity:0;transform:translateY(26px);transition:opacity .3s,transform .6s cubic-bezier(.3,1.7,.6,1)}
+.c3 .casal,.c4 .casal,.c5 .casal{opacity:1;transform:none}
+.quica.lento{animation-duration:.9s}.quica.lento.b{animation-delay:.45s}
+.rabo{transform-origin:314px 518px;animation:rabo .22s infinite alternate}@keyframes rabo{to{transform:rotate(20deg)}}
+.cor{opacity:0}.c3 .cor,.c4 .cor,.c5 .cor{animation:cor 2.6s infinite ease-out}.cor.b{animation-delay:.9s!important}.cor.c{animation-delay:1.7s!important}
+@keyframes cor{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-95px)}}
+.aviao{transform:translate(-330px,60px);transition:none}
+.c4 .aviao,.c5 .aviao{transform:translate(420px,-70px);transition:transform 7s linear}
+.fogo{opacity:0}.c4 .fogo,.c5 .fogo{animation:fogo 1.9s infinite ease-out}
+@keyframes fogo{0%{opacity:0;transform:scale(.05)}20%{opacity:1}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+.olho{animation:olho 3.5s infinite}@keyframes olho{0%,94%,100%{opacity:1}97%{opacity:0}}
+@media(max-height:480px){#natal>svg{height:calc(100% - 92px)}.leg{height:92px;padding:6px 16px;gap:6px;grid-auto-flow:column;justify-content:center;align-items:center}.leg p{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.c3 .cor{opacity:1;transform:translateY(-40px)}.c4 .fogo,.c5 .fogo{opacity:1}.c4 .aviao,.c5 .aviao{transform:none}}
+</style>
+<dialog id="natal" aria-label="Animação do Natal com os Castilhos">
+<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle cx="90" cy="120" r="44" fill="#ffe3ec"/><circle cx="76" cy="108" r="7" fill="#f7c4d3"/><circle cx="104" cy="132" r="10" fill="#f7c4d3"/>
+  <g id="ceu" fill="#fff"></g>
+  <g id="fogos"></g>
+  <g class="aviao"><path d="M140 130H40" stroke="#ff8fb0" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M150 122h52q18 2 20 9-3 8-20 8h-52q-6-8 0-17z" fill="#fff"/><path d="M152 124l-12-18h11l14 17zM182 134l-22 22h13l27-22z" fill="#ff8fb0"/><g fill="#4a0a24"><circle cx="172" cy="129" r="2.5"/><circle cx="183" cy="129" r="2.5"/><circle cx="194" cy="129" r="2.5"/></g></g>
+  <path d="M-3000 420H-200Q-60 340 80 400T340 370T620 420H3000V640H-3000z" fill="#7c1c42"/>
+  <rect x="-3000" y="440" width="6000" height="3000" fill="#ffe3ec"/>
+  <path d="M-40 446Q60 426 200 440T440 446z" fill="#ffe3ec"/>
+  <!-- casa -->
+  <rect x="246" y="196" width="24" height="50" fill="#a80c3b"/><rect x="242" y="190" width="32" height="10" rx="5" fill="#fff"/>
+  <rect x="96" y="272" width="196" height="176" fill="#d9134f"/>
+  <path d="M72 282L194 186 316 282q4 12-10 12-8 0-12-7-8 11-18 1-8 9-17 0-9 12-19 1-8 8-17-1-9 10-19 0-8 9-17 1-9 10-18-1-8 9-17 0-10 11-19 0-8 9-17 0-7 8-14 0z" fill="#fff"/>
+  <clipPath id="j1"><rect x="112" y="322" width="54" height="50" rx="5"/></clipPath><clipPath id="j2"><rect x="222" y="322" width="54" height="50" rx="5"/></clipPath>
+  <rect class="jan" x="112" y="322" width="54" height="50" rx="5"/><rect class="jan" x="222" y="322" width="54" height="50" rx="5"/>
+  <g clip-path="url(#j1)"><g class="fam" id="fa"></g></g><g clip-path="url(#j2)"><g class="fam f2" id="fb"></g></g>
+  <g fill="none" stroke="#fff" stroke-width="5"><rect x="112" y="322" width="54" height="50" rx="5"/><rect x="222" y="322" width="54" height="50" rx="5"/></g>
+  <path d="M174 448v-74q0-20 20-20t20 20v74z" fill="#4a0a24"/><circle cx="194" cy="386" r="11" fill="none" stroke="#11a35a" stroke-width="6"/><circle cx="194" cy="397" r="4" fill="#e9ff4f"/>
+  <rect x="140" y="298" width="108" height="21" rx="6" fill="#4a0a24"/><text x="194" y="313.500" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">Os Castilhos</text>
+  <!-- árvore -->
+  <rect x="342" y="440" width="14" height="22" fill="#6b3a22"/><path d="M349 296l30 52h-14l24 44h-15l26 52H298l26-52h-15l24-44h-14z" fill="#11a35a"/>
+  <path d="M349 276l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#e9ff4f"/><g id="bolas"></g>
+  <!-- carro -->
+  <g class="anda"><g class="quica carrao">
+    <path d="M10 500v-20q0-8 10-10l16-4 14-24q4-6 12-6h34q8 0 13 6l16 24 10 3q9 3 9 11v20z" fill="#e9ff4f"/>
+    <path d="M44 466l12-20q2-3 7-3h13v23zM82 443h13q5 0 8 4l12 19H82z" fill="#4a0a24"/>
+    <g class="passageiros"><circle cx="66" cy="458" r="8" fill="#d99a78"/><path d="M57 456q0-11 9-11t9 11q-9-5-18 0z" fill="#2b1712"/><circle cx="95" cy="458" r="8" fill="#f0bd9c"/><path d="M86 457q0-12 9-12t9 12q-9-6-18 0z" fill="#3b2418"/></g>
+    <path d="M52 436q0-14 18-14 19 0 19 14z" fill="#d9134f"/><path d="M70 422v14M52 431h37" stroke="#fff" stroke-width="3"/>
+    <circle cx="138" cy="484" r="5" fill="#fff"/><path d="M143 478l46-10v32l-46-10z" fill="#fff" opacity=".45"/>
+    <g fill="#1d0b13"><circle cx="40" cy="501" r="12"/><circle cx="114" cy="501" r="12"/></g><g fill="#fff"><circle cx="40" cy="501" r="5"/><circle cx="114" cy="501" r="5"/></g>
+  </g></g>
+  <!-- casal -->
+  <g class="casal">
+    <g class="quica lento">
+      <rect x="222" y="523" width="9" height="20" rx="4" fill="#2b1712"/><rect x="236" y="523" width="9" height="20" rx="4" fill="#2b1712"/>
+      <path d="M212 528q0-36 21-36t21 36z" fill="#1d0b13"/><path d="M212 526h42" stroke="#fff" stroke-width="4"/>
+      <circle cx="233" cy="476" r="21" fill="#f0bd9c"/><path d="M211 476q-2-24 22-24t22 24q-6-10-22-10t-22 10z" fill="#3b2418"/>
+      <path d="M212 463q4-26 28-28l16 12-10 1q6 6 8 15z" fill="#d9134f"/><rect x="209" y="459" width="48" height="9" rx="4.500" fill="#fff"/><circle cx="257" cy="448" r="6" fill="#fff"/>
+      <g class="olho" fill="#1d0b13"><circle cx="225" cy="478" r="2.800"/><circle cx="240" cy="478" r="2.800"/></g><path d="M226 485q7 6 13 0" fill="none" stroke="#1d0b13" stroke-width="2.500" stroke-linecap="round"/><g fill="#ff8fb0"><circle cx="219" cy="484" r="3.500"/><circle cx="246" cy="484" r="3.500"/></g>
+    </g>
+    <g class="quica lento b">
+      <path d="M155 474q0-26 23-26t23 26l4 36h-54z" fill="#2b1712"/>
+      <rect x="168" y="523" width="8" height="20" rx="4" fill="#d99a78"/><rect x="181" y="523" width="8" height="20" rx="4" fill="#d99a78"/>
+      <path d="M154 530q6-38 24-38t24 38z" fill="#d9134f"/><path d="M154 528h48" stroke="#fff" stroke-width="4"/>
+      <circle cx="178" cy="476" r="20" fill="#d99a78"/><path d="M158 476q0-22 20-22t20 22q-7-10-20-10t-20 10z" fill="#2b1712"/>
+      <path d="M157 463q4-26 28-28l16 12-10 1q6 6 8 15z" fill="#d9134f"/><rect x="154" y="459" width="48" height="9" rx="4.500" fill="#fff"/><circle cx="202" cy="448" r="6" fill="#fff"/>
+      <g class="olho" fill="#1d0b13"><circle cx="171" cy="478" r="2.800"/><circle cx="186" cy="478" r="2.800"/></g><path d="M172 485q7 6 13 0" fill="none" stroke="#1d0b13" stroke-width="2.500" stroke-linecap="round"/><g fill="#ff8fb0"><circle cx="165" cy="484" r="3.500"/><circle cx="192" cy="484" r="3.500"/></g>
+      <path d="M164 514l3-14h22l3 14z" fill="#f5b942"/><path d="M165 500h26l1 6q-4 5-7 0-3 6-7 0-4 6-7 0-3 4-7 0z" fill="#8a3d12"/><rect x="158" y="513" width="40" height="5" rx="2.500" fill="#fff"/><circle cx="158" cy="514" r="5" fill="#d99a78"/><circle cx="198" cy="514" r="5" fill="#d99a78"/>
+    </g>
+    <g id="cor"></g>
+  </g>
+  <!-- Luna -->
+  <g class="casal luna"><g class="rabo"><path d="M324.0 490.0L326.7 493.6L330.5 491.8L331.4 496.4L335.5 496.9L334.5 501.5L337.9 504.1L335.1 507.5L337.1 511.7L333.2 513.3L333.3 518.0L329.2 517.3L327.4 521.5L324.0 518.8L320.6 521.5L318.8 517.3L314.7 518.0L314.8 513.3L310.9 511.7L312.9 507.5L310.1 504.1L313.5 501.5L312.5 496.9L316.6 496.4L317.5 491.8L321.3 493.6z" fill="#6b412c" stroke="#6b412c" stroke-width="2.5" stroke-linejoin="round"/><path d="M322.0 495.0L324.3 498.0L327.5 496.7L328.2 500.6L331.5 501.5L330.5 505.3L333.0 508.0L330.5 510.7L331.5 514.5L328.2 515.4L327.5 519.3L324.3 518.0L322.0 521.0L319.7 518.0L316.5 519.3L315.8 515.4L312.5 514.5L313.5 510.7L311.0 508.0L313.5 505.3L312.5 501.5L315.8 500.6L316.5 496.7L319.7 498.0z" fill="#1f1719" stroke="#1f1719" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M303.0 502.0L306.4 504.8L310.6 503.3L312.6 506.9L317.1 507.0L317.6 511.0L321.8 512.5L320.6 516.5L323.9 519.2L321.2 522.5L323.2 526.2L319.4 528.4L319.8 532.5L315.3 533.2L314.1 537.2L309.6 536.4L306.9 539.7L303.0 537.5L299.1 539.7L296.4 536.4L291.9 537.2L290.7 533.2L286.2 532.5L286.6 528.4L282.8 526.2L284.8 522.5L282.1 519.2L285.4 516.5L284.2 512.5L288.4 511.0L288.9 507.0L293.4 506.9L295.4 503.3L299.6 504.8z" fill="#6b412c" stroke="#6b412c" stroke-width="2.5" stroke-linejoin="round"/><path d="M303.0 502.0L306.2 504.6L310.3 503.4L312.2 507.0L316.4 507.3L316.7 511.3L320.6 513.1L319.2 516.9L322.0 520.0L319.2 523.1L320.6 526.9L316.7 528.7L316.4 532.7L312.2 533.0L310.3 536.6L306.2 535.4L303.0 538.0L299.8 535.4L295.7 536.6L293.8 533.0L289.6 532.7L289.3 528.7L285.4 526.9L286.8 523.1L284.0 520.0L286.8 516.9L285.4 513.1L289.3 511.3L289.6 507.3L293.8 507.0L295.7 503.4L299.8 504.6z" fill="#1f1719" stroke="#1f1719" stroke-width="2.5" stroke-linejoin="round"/><rect x="284" y="526" width="11" height="17" rx="5" fill="#1f1719"/><rect x="301" y="526" width="11" height="17" rx="5" fill="#1f1719"/><ellipse cx="289" cy="541" rx="6.5" ry="4" fill="#a8693f"/><ellipse cx="306" cy="541" rx="6.5" ry="4" fill="#a8693f"/><path d="M284 515q14 7 28 0l-3 17q-11 6-22 0z" fill="#ff2fa8" stroke="#1d0b13" stroke-width="1.5"/><path d="M291 523l1.300 2.600 2.900.4-2.100 2 .5 2.900-2.600-1.400-2.600 1.400.5-2.900-2.100-2 2.900-.4z" fill="#e9ff4f"/><circle cx="304" cy="526" r="2.500" fill="#fff"/><path d="M279 482l-3-18 14 9zM315 482l5-18-15 9z" fill="#1f1719" stroke="#1f1719" stroke-width="3" stroke-linejoin="round"/><path d="M281 478l-2-9 7 5zM314 478l3-9-8 5z" fill="#6b412c"/><path d="M297.0 469.0L300.5 472.1L305.0 470.1L307.3 474.0L312.2 473.2L313.2 477.5L318.1 478.0L317.6 482.4L322.1 484.2L320.2 488.3L323.9 491.2L320.7 494.6L323.3 498.3L319.1 500.7L320.4 505.0L315.6 506.2L315.4 510.6L310.4 510.5L308.7 514.6L304.0 513.2L301.0 516.7L297.0 514.1L293.0 516.7L290.0 513.2L285.3 514.6L283.6 510.5L278.6 510.6L278.4 506.2L273.6 505.0L274.9 500.7L270.7 498.3L273.3 494.6L270.1 491.2L273.8 488.3L271.9 484.2L276.4 482.4L275.9 478.0L280.8 477.5L281.8 473.2L286.7 474.0L289.0 470.1L293.5 472.1z" fill="#6b412c" stroke="#6b412c" stroke-width="2.5" stroke-linejoin="round"/><path d="M297.0 469.0L300.4 471.9L304.7 470.1L307.0 473.8L311.7 473.2L312.6 477.3L317.2 478.1L316.6 482.2L320.8 484.2L318.7 488.0L322.0 491.0L318.7 494.0L320.8 497.8L316.6 499.8L317.2 503.9L312.6 504.7L311.7 508.8L307.0 508.2L304.7 511.9L300.4 510.1L297.0 513.0L293.6 510.1L289.3 511.9L287.0 508.2L282.3 508.8L281.4 504.7L276.8 503.9L277.4 499.8L273.2 497.8L275.3 494.0L272.0 491.0L275.3 488.0L273.2 484.2L277.4 482.2L276.8 478.1L281.4 477.3L282.3 473.2L287.0 473.8L289.3 470.1L293.6 471.9z" fill="#1f1719" stroke="#1f1719" stroke-width="2.5" stroke-linejoin="round"/><path d="M296.0 504.0L298.2 506.0L301.4 505.3L301.9 507.9L305.1 508.7L303.7 511.1L305.9 513.1L303.1 514.6L303.6 517.2L300.2 517.2L298.8 519.7L296.0 518.2L293.2 519.7L291.8 517.2L288.4 517.2L288.9 514.6L286.1 513.1L288.3 511.1L286.9 508.7L290.1 507.9L290.6 505.3L293.8 506.0z" fill="#fff1dc" stroke="#fff1dc" stroke-width="2.5" stroke-linejoin="round"/><path d="M296 473l-2 11h5z" fill="#a8825f"/><ellipse cx="296" cy="500" rx="9" ry="7" fill="#c9a083"/><path d="M292 503h8v6q-4 6-8 0z" fill="#ff6f96"/><path d="M296 503v5" stroke="#d9134f" stroke-width="1"/><path d="M288 501q4 4 8 0 4 4 8 0" fill="none" stroke="#1d0b13" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="296" cy="495.500" rx="3.800" ry="2.800" fill="#000"/><g class="olho"><circle cx="285" cy="490" r="4.200" fill="#8a5232"/><circle cx="307" cy="490" r="4.200" fill="#8a5232"/><circle cx="285" cy="490" r="2.800" fill="#000"/><circle cx="307" cy="490" r="2.800" fill="#000"/><circle cx="286.200" cy="488.600" r="1.200" fill="#fff"/><circle cx="308.200" cy="488.600" r="1.200" fill="#fff"/></g></g>
+</svg>
+<div class="leg"><p id="leg" role="status"></p><div id="fimc" hidden><button id="denovo">Ver de novo</button><button id="volta">Voltar</button></div></div>
+<button id="sair">Fechar</button>
+</dialog>
+
 
 <script>
 {
@@ -123,12 +221,12 @@ const D=[
 let sel=-1,quadro=0;
 
 let h='';
-for(const [x,y] of [[95,160],[215,20],[335,20],[455,20],[95,20],[215,160],[335,160],[455,160],[335,260],[455,260],[95,260],[95,375],[455,375],[335,375],[-25,160],[575,160],[575,260],[-25,260]])
-  for(let i=0;i<2;i++)h+=`<rect x="${x+i*32}" y="${y+(i?12:4)}" width="26" height="${i?32:40}" rx="3" fill="#64143a"/><rect class="luz" x="${x+9+i*32}" y="${y+18}" width="8" height="8" fill="${i?'#ff8fb0':'#e9ff4f'}"/>`;
+for(let c=-5;c<9;c++)for(const y of [-240,-140,-40,46,178,278,375,490])if(c!==1||y<270||y>400)
+  for(let i=0,x=95+c*120;i<2;i++)h+=`<rect x="${x+i*32}" y="${y+(i?12:4)}" width="26" height="${i?32:40}" rx="3" fill="#64143a"/><rect class="luz" x="${x+9+i*32}" y="${y+18}" width="8" height="8" fill="${i?'#ff8fb0':'#e9ff4f'}"/>`;
 $('casas').innerHTML=h;
 $('luzes').innerHTML=[-30,-18,-6,6,18,30].map((x,i)=>`<circle class="luz" cx="${x}" cy="${3+(i%2)*3}" r="3.5" fill="${['#d9134f','#11a35a','#e9ff4f'][i%3]}"/>`).join('');
-$('neve').innerHTML=Array.from({length:45},(_,i)=>`<circle cx="${i*137%600}" cy="${i*89%420}" r="${1+i%3*.7}" opacity=".6">${calmo?'':`<animateTransform attributeName="transform" type="translate" from="0 -430" to="0 430" dur="${9+i%7}s" begin="-${i%9}s" repeatCount="indefinite"/>`}</circle>`).join('');
-$('pins').innerHTML=D.map((o,i)=>`<g class="pin" transform="translate(${o.p})"><path d="M0 0C-20-22-17-44 0-44S20-22 0 0z" fill="${i==3?'#e9ff4f':'#ff8fb0'}"/>${i==3?'<path d="M0-18c-14-9-7-19 0-12 7-7 14 3 0 12z" fill="#d9134f"/>':'<circle cy="-28" r="6" fill="#4a0a24"/>'}<text y="26">${['Tia','Cama','Story','Castilhos'][i]}</text></g>`).join('');
+$('neve').innerHTML=Array.from({length:45},(_,i)=>`<circle cx="${i*137%900-150}" cy="${i*89%700-150}" r="${1+i%3*.7}" opacity=".6">${calmo?'':`<animateTransform attributeName="transform" type="translate" from="0 -430" to="0 430" dur="${9+i%7}s" begin="-${i%9}s" repeatCount="indefinite"/>`}</circle>`).join('');
+$('pins').innerHTML=D.map((o,i)=>`<g class="pin" transform="translate(${o.p})"><path d="M0 0C-20-22-17-44 0-44S20-22 0 0z" fill="${i==3?'#e9ff4f':'#ff8fb0'}"/>${i==3?'<path d="M0-18c-14-9-7-19 0-12 7-7 14 3 0 12z" fill="#d9134f"/>':'<circle cy="-28" r="6" fill="#4a0a24"/>'}<text y="36">${['Tia','Cama','Story','Castilhos'][i]}</text></g>`).join('');
 $('ops').innerHTML=D.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false">${o.n}<span>${o.t}</span><small>${o.s}</small></button>`).join('');
 
 function dirige(i,fim){
@@ -161,6 +259,33 @@ $('ir').onclick=()=>{
   $('dias').textContent=Math.max(0,Math.round((Date.UTC(2027,11,24)-hoje)/864e5));
   $('fim').focus({preventScroll:true});scrollTo({top:0});
 };
+
+/* cena de Natal: cada fase troca a classe do dialog, o CSS anima */
+const N=$('natal'),falas=[
+ ['Natal de 2027, a caminho dos Castilhos',3900],
+ ['A família já tá na janela esperando',3300],
+ ['O doce passou na vistoria. A Luna quer uma fatia',4300],
+ ['E dia 31, partiu virada em algum lugar',4800],
+ ['Feliz Natal, Vick. Até 2027',0]];
+let tempo=0;
+const cara=(x,y,p,c)=>`<circle cx="${x}" cy="${y}" r="12" fill="${p}"/><path d="M${x-13} ${y}q0-15 13-15t13 15q-6-7-13-7t-13 7z" fill="${c}"/><circle cx="${x-4}" cy="${y+1}" r="1.800" fill="#1d0b13"/><circle cx="${x+4}" cy="${y+1}" r="1.800" fill="#1d0b13"/><path d="M${x-4} ${y+5}q4 4 8 0" fill="none" stroke="#1d0b13" stroke-width="1.800" stroke-linecap="round"/><path d="M${x-14} 374q0-17 14-17t14 17z" fill="${c}"/>`;
+$('fa').innerHTML=cara(126,348,'#f0bd9c','#8d8088')+cara(152,346,'#d99a78','#3b2418');
+$('fb').innerHTML=cara(236,346,'#f0bd9c','#6b3a22')+cara(262,350,'#e6ab86','#2b1712');
+$('ceu').innerHTML=Array.from({length:70},(_,i)=>`<circle ${i%3?'':'class="luz"'} cx="${i*173%1500-550}" cy="${i*97%400-90}" r="${1+i%3*.6}" opacity=".8"/>`).join('');
+$('bolas').innerHTML=[[349,328],[336,346],[360,362],[340,384],[366,396],[326,412],[352,420],[380,432],[320,436]].map(([x,y],i)=>`<circle class="luz" cx="${x}" cy="${y}" r="5" fill="${['#e9ff4f','#ff8fb0','#fff'][i%3]}"/>`).join('');
+$('fogos').innerHTML=[[215,90,46,'#e9ff4f',0],[320,150,36,'#ff8fb0',.6],[30,205,34,'#fff',1.1]].map(([x,y,r,c,t])=>`<g class="fogo" style="transform-origin:${x}px ${y}px;animation-delay:${t}s" stroke="${c}" stroke-width="4" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,X=Math.cos(a),Y=Math.sin(a);return`<path d="M${x+X*r*.45} ${y+Y*r*.45}L${x+X*r} ${y+Y*r}"/>`}).join('')}</g>`).join('');
+$('cor').innerHTML=[['',205],['b',216],['c',196]].map(([c,x])=>`<path class="cor ${c}" d="M${x} 452c-15-10-8-20 0-13 8-7 15 3 0 13z" fill="#ff8fb0" stroke="#fff" stroke-width="1.500"/>`).join('');
+function fase(i){
+  N.className='c'+(i+1);
+  const p=$('leg');p.textContent=falas[i][0];p.style.animation='none';p.offsetWidth;p.style.animation='';
+  $('fimc').hidden=i<4;
+  if(falas[i][1])tempo=setTimeout(()=>fase(i+1),falas[i][1]);
+}
+function toca(){clearTimeout(tempo);N.className='';$('leg').textContent='';$('fimc').hidden=true;N.getBoundingClientRect();tempo=setTimeout(()=>fase(0),120)}
+$('ver').onclick=()=>{N.showModal();toca()};
+$('denovo').onclick=toca;
+$('sair').onclick=$('volta').onclick=()=>N.close();
+N.addEventListener('close',()=>{clearTimeout(tempo);N.className=''});
 }
 </script>
 </body>
